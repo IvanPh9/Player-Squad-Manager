@@ -1,0 +1,386 @@
+@import url('https://fonts.googleapis.com/css2?family=Google+Sans:ital,opsz,wght@0,17..18,400..700;1,17..18,400..700&display=swap');
+@property --blue-x { syntax: '<percentage>'; initial-value: 10%; inherits: false; }
+@property --blue-y { syntax: '<percentage>'; initial-value: 30%; inherits: false; }
+@property --red-x { syntax: '<percentage>'; initial-value: 30%; inherits: false; }
+@property --red-y { syntax: '<percentage>'; initial-value: 40%; inherits: false; }
+@property --orange-x { syntax: '<percentage>'; initial-value: 60%; inherits: false; }
+@property --orange-y { syntax: '<percentage>'; initial-value: 90%; inherits: false;}
+@property --green-x { syntax: '<percentage>'; initial-value: 90%; inherits: false; }
+@property --green-y { syntax: '<percentage>'; initial-value: 20%; inherits: false  }
+
+* {
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    background-color: #15151b;
+    color: #ffffff;
+    font-family: "Google Sans", sans-serif;
+    background-image:
+            radial-gradient(at var(--blue-x) var(--blue-y), rgba(2, 64, 255, 0.4) 0px, transparent 50%),
+            radial-gradient(at var(--red-x) var(--red-y), rgba(255, 0, 0, 0.3) 0px, transparent 50%),
+            radial-gradient(at var(--orange-x) var(--orange-y), rgba(255, 161, 22, 0.2) 0px, transparent 50%),
+            radial-gradient(at var(--green-x) var(--green-y), rgba(127, 197, 123, 0.2) 0px, transparent 50%);
+    background-size: cover;
+    min-height: 100vh;
+}
+
+h1 {
+    text-align: center;
+    margin-top: 40px;
+    margin-bottom: 2px;
+    font-size: 48px;
+    font-weight: 700;
+}
+
+h2 {
+    text-align: center;
+    margin-bottom: 20px;
+    font-size: 18px;
+    font-weight: 500;
+    color: rgb(197, 197, 197);
+}
+
+#squad-container {
+    display: flex;
+    justify-content: center;
+    padding: 10px;
+    flex-wrap: wrap;
+}
+
+.squad-member {
+    backdrop-filter: blur(18px);
+    border: 1px solid rgba(221, 221, 221, 0.3);
+    border-radius: 15px;
+    margin: 10px;
+    padding: 20px;
+    min-width: 300px;
+    transition: background-color 0.3s ease, border-color 0.3s ease, box-shadow 0.3s ease, transform 0.3s ease;
+    position: relative;
+}
+
+.squad-member h3 {
+    margin-bottom: 10px;
+    font-size: 36px;
+    font-weight: 700;
+}
+
+.squad-member p {
+    font-size: 16px;
+    color: rgb(197, 197, 197);
+}
+
+.squad-member.Warrior {
+    background-color: rgba(81, 39, 39, 0.3);
+}
+
+.squad-member.Mage {
+    background-color: rgba(54, 54, 99, 0.3);
+}
+
+.squad-member.Archer {
+    background-color: rgba(38, 83, 38, 0.3);
+}
+
+.action-circle {
+    width: 4px;
+    height: 4px;
+    border-radius: 50%;
+    background-color: rgba(255, 255, 255, 0.3);
+    margin-right: 5px;
+}
+
+.squad-member h4 {
+    margin-bottom: 10px;
+    font-size: 10px;
+    font-weight: 500;
+    border-radius: 20px;
+    width: fit-content;
+    padding: 3px 15px;
+    display: flex;
+    align-items: center;
+}
+
+.squad-member.Warrior h4 {
+    color: #bf8484;
+    background-color: rgba(225, 137, 137, 0.16);
+    border: 1px solid rgba(135, 87, 87, 0.3);
+}
+
+.squad-member.Warrior:hover h4{
+    color : #ffffff;
+    background-color: rgba(225, 137, 137, 0.3);
+    border: 1px solid rgb(182, 101, 101);
+}
+
+.squad-member.Warrior .action-circle {
+    background-color: rgb(191, 132, 132);
+}
+
+.squad-member.Mage h4 {
+    color: #8989bf;
+    background-color: rgba(137, 144, 225, 0.16);
+    border: 1px solid rgba(87, 87, 135, 0.3);
+}
+
+.squad-member.Mage:hover h4{
+    color : #ffffff;
+    background-color: rgba(137, 144, 225, 0.3);
+    border: 1px solid rgb(101, 124, 182);
+}
+
+.squad-member.Mage .action-circle {
+    background-color: rgb(137, 144, 225);
+}
+
+.squad-member.Archer h4 {
+    color: #7fc57b;
+    background-color: rgba(127, 197, 123, 0.16);
+    border: 1px solid rgba(87, 135, 87, 0.3);
+}
+
+.squad-member.Archer:hover h4{
+    color : #ffffff;
+    background-color: rgba(127, 197, 123, 0.3);
+    border: 1px solid rgb(97, 165, 95);
+}
+
+.squad-member.Archer .action-circle {
+    background-color: rgb(127, 197, 123);
+}
+
+/* 1. Warrior */
+.squad-member.Warrior:hover {
+    background-color: #731212;
+    background-image: conic-gradient(
+            from 35deg at 40% 50%, rgba(0, 0, 0, 0), 180deg, rgba(225, 137, 137, 0.16), 350deg, rgba(182, 101, 101, 0.18), rgba(166, 93, 93, 0.22));
+    border-color: #852a2a;
+    box-shadow:
+            0 8px 24px rgba(92, 27, 27, 0.5),
+            inset 0 -0px 30px rgba(0, 0, 0, 0.4);
+    transform: translateY(-5px);
+}
+
+/* 2. Mage */
+.squad-member.Mage:hover {
+    background-color: #23235c;
+    background-image: conic-gradient(
+            from 35deg at 40% 50%, rgba(0, 0, 0, 0), 180deg, rgba(137, 144, 225, 0.16), 350deg, rgba(101, 124, 182, 0.18), rgba(93, 99, 166, 0.22));
+    border-color: #454599;
+    box-shadow:
+            0 8px 24px rgba(35, 35, 92, 0.6),
+            inset 0 0px 30px rgba(0, 0, 0, 0.4);
+    transform: translateY(-5px);
+}
+
+/* 3. Archer */
+.squad-member.Archer:hover {
+    background-color: #1e4d1e;
+    background-image: conic-gradient(
+            from 35deg at 40% 50%, rgba(0, 0, 0, 0), 180deg, rgba(137, 225, 138, 0.16), 350deg, rgba(109, 182, 101, 0.18), rgba(109, 166, 93, 0.22));
+    border-color: #2e7a2e;
+    box-shadow:
+            0 8px 24px rgba(30, 77, 30, 0.5),
+            inset 0 0 30px rgba(0, 0, 0, 0.4);
+    transform: translateY(-5px);
+}
+
+.delete-btn {
+    position: absolute;
+    top: 15px;
+    right: 15px;
+    background-color: rgba(255, 255, 255, 0);
+    border: none;
+    color: rgba(255, 255, 255, 0.3);
+    font-size: 15px;
+    transition: all 0.3s ease;
+    width: 25px;
+    height: 25px;
+    border-radius: 50%;
+}
+
+.delete-btn:hover {
+    color: rgba(255, 255, 255, 0.8);
+    cursor: pointer;
+}
+
+.actions {
+    display: flex;
+    flex-direction: column;
+    margin-top: 15px;
+}
+
+.health-bar{
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 10px;
+}
+
+.action-btn {
+    margin-top: 10px;
+    padding: 10px 20px;
+    border-radius: 35px;
+    width: 100%;
+    border: 1px solid rgba(186, 186, 186, 0.3);
+    background-color: rgba(255, 255, 255, 0.1);
+    color: #ffffff;
+    font-size: 14px;
+    transition: all 0.3s ease;
+}
+
+.squad-member.Warrior .action-btn:hover {
+    background-color: rgba(225, 137, 137, 0.3);
+    border: 1px solid rgb(182, 101, 101);
+    color: #ffffff;
+    cursor: pointer;
+    box-shadow: inset 0 0 10px rgba(225, 137, 137, 0.2);
+}
+
+.squad-member.Mage .action-btn:hover {
+    background-color: rgba(137, 144, 225, 0.3);
+    border: 1px solid rgb(101, 124, 182);
+    color: #ffffff;
+    cursor: pointer;
+    box-shadow: inset 0 0 10px rgba(137, 144, 225, 0.2);
+}
+
+.squad-member.Archer .action-btn:hover {
+    background-color: rgba(127, 197, 123, 0.3);
+    border: 1px solid rgb(97, 165, 95);
+    color: #ffffff;
+    cursor: pointer;
+    box-shadow: inset 0 0 10px rgba(127, 197, 123, 0.2);
+}
+
+
+
+#new-character {
+    backdrop-filter: blur(18px);
+    max-width: 900px;
+    width: fit-content;
+    margin: 40px auto;
+    padding: 30px;
+    background-color: rgba(255, 255, 255, 0.03);
+    border: 1px solid rgba(221, 221, 221, 0.2);
+    border-radius: 20px;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.27);
+}
+
+.form-container {
+    display: grid;
+    grid-template-columns: 15fr 1fr 15fr;
+    gap: 40px;
+    align-items: center;
+}
+
+.form-container div p{
+    text-align: center;
+}
+
+#add-character-form, #load-from-file-form {
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+}
+
+
+input[type="text"],
+input[type="number"],
+input[type="file"] {
+    background-color: rgba(255, 255, 255, 0.05);
+    border: 1px solid rgba(221, 221, 221, 0.2);
+    border-radius: 10px;
+    padding: 12px 15px;
+    color: #ffffff;
+    font-family: "Google Sans", sans-serif;
+    font-size: 16px;
+    transition: all 0.3s ease;
+}
+
+input:focus {
+    outline: none;
+    border-color: rgba(255, 255, 255, 0.5);
+    background-color: rgba(255, 255, 255, 0.1);
+}
+
+
+.character-type-buttons {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 10px;
+    margin: 10px 0;
+}
+
+.character-type-buttons button {
+    padding: 10px;
+    border-radius: 25px;
+    border: 1px solid rgba(221, 221, 221, 0.2);
+    background-color: rgba(255, 255, 255, 0.05);
+    color: rgb(197, 197, 197);
+    cursor: pointer;
+    font-weight: 500;
+    transition: all 0.3s ease;
+}
+
+.character-type-buttons button:hover {
+    background-color: rgba(255, 255, 255, 0.1);
+}
+
+
+#add-warrior.active {
+    background-color: rgba(81, 39, 39, 0.6);
+    border-color: #852a2a;
+    color: #ffffff;
+    box-shadow: 0 0 15px rgba(133, 42, 42, 0.4);
+}
+
+#add-mage.active {
+    background-color: rgba(54, 54, 99, 0.6);
+    border-color: #454599;
+    color: #ffffff;
+    box-shadow: 0 0 15px rgba(69, 69, 153, 0.4);
+}
+
+#add-archer.active {
+    background-color: rgba(38, 83, 38, 0.6);
+    border-color: #2e7a2e;
+    color: #ffffff;
+    box-shadow: 0 0 15px rgba(46, 122, 46, 0.4);
+}
+
+button[type="submit"] {
+    margin-top: 10px;
+    padding: 15px;
+    border-radius: 35px;
+    border: 1px solid rgba(255, 255, 255, 0.4);
+    background-color: rgba(205, 138, 50, 0.29);
+    font-weight: 700;
+    color: white;
+    font-size: 16px;
+    cursor: pointer;
+    transition: all 0.3s ease;
+}
+
+button[type="submit"]:hover {
+    background-color: rgba(205, 179, 50, 0.5);
+    color: #ffffff;
+    transform: translateY(-1px);
+    box-shadow: 0 5px 15px rgba(232, 166, 43, 0.2);
+    border: 1px solid rgba(223, 197, 149, 0.4);
+}
+
+input[type="file"]::file-selector-button {
+    background-color: rgba(255, 255, 255, 0.1);
+    color: white;
+    border: 1px solid rgba(221, 221, 221, 0.2);
+    border-radius: 8px;
+    padding: 5px 15px;
+    margin-right: 15px;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+input[type="file"]::file-selector-button:hover {
+    background-color: rgba(255, 255, 255, 0.2);
+}

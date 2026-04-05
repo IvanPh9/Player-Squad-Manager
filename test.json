@@ -1,0 +1,72 @@
+[
+  {
+    "name": "Grommash",
+    "type": "warrior",
+    "maxHp": 180,
+    "power": 25,
+    "special": 60
+  },
+  {
+    "name": "Elowen",
+    "type": "mage",
+    "maxHp": 70,
+    "power": 45,
+    "special": 120
+  },
+  {
+    "name": "Sylas",
+    "type": "archer",
+    "maxHp": 90,
+    "power": 30,
+    "special": 40
+  },
+  {
+    "name": "Kael",
+    "type": "mage",
+    "maxHp": 85,
+    "power": 35,
+    "special": 90
+  },
+  {
+    "name": "Thrain",
+    "type": "warrior",
+    "maxHp": 200,
+    "power": 15,
+    "special": 80
+  },
+  {
+    "name": "Lyra",
+    "type": "archer",
+    "maxHp": 95,
+    "power": 28,
+    "special": 35
+  },
+  {
+    "name": "Balthazar",
+    "type": "mage",
+    "maxHp": 65,
+    "power": 50,
+    "special": 150
+  },
+  {
+    "name": "Fiora",
+    "type": "warrior",
+    "maxHp": 140,
+    "power": 22,
+    "special": 55
+  },
+  {
+    "name": "Robin",
+    "type": "archer",
+    "maxHp": 85,
+    "power": 32,
+    "special": 45
+  },
+  {
+    "name": "Zarok",
+    "type": "warrior",
+    "maxHp": 160,
+    "power": 24,
+    "special": 70
+  }
+]

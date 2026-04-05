@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="UTF-8">
+    <title>Title</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header>
+    <h1>Squad Builder</h1>
+    <h2>Build your squad of warriors, mages, and archers!</h2>
+</header>
+
+<div id="squad-container"></div>
+<div id="new-character">
+    <h2>Add a New Character</h2>
+    <div class="form-container">
+        <form id="add-character-form">
+            <input type="text" id="name" name="name" placeholder="Name" required>
+            <input type="number" id="maxHp" name="maxHp" placeholder="Max HP" required>
+            <input type="number" id="power" name="power" placeholder="Power" required>
+
+
+            <div class="character-type-buttons">
+                <button type="button" id="add-warrior">Warrior</button>
+                <button type="button" id="add-mage">Mage</button>
+                <button type="button" id="add-archer">Archer</button>
+            </div>
+
+            <div id="special-ability-container"></div>
+
+            <button type="submit">Add Character</button>
+        </form>
+        <div><p>or</p></div>
+        <form id="load-from-file-form">
+            <input type="file" id="file-input" accept=".json" required>
+            <button type="submit">Load from File</button>
+        </form>
+    </div>
+</div>
+<script src="script.js"></script>
+
+</body>
+</html>
